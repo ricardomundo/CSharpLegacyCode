@@ -1,0 +1,25 @@
+ El volumen de la unidad C es Windows-SSD
+ El n£mero de serie del volumen es: B89F-5B76
+
+ Directorio de C:\aprendeRAG2\legacyApp\CodeRAG.Indexer
+
+02/06/2026  11:22               484 ChunkQueue.cs
+02/06/2026  11:08               617 CodeChunk.cs
+02/06/2026  11:08             1.127 CodeChunkEmbeddingBuilder.cs
+02/06/2026  11:46             2.263 CodeGraphBuilder.cs
+02/06/2026  11:00             2.470 CodeIndexOrchestrator.cs
+02/06/2026  11:04               951 EmbeddingService.cs
+02/06/2026  11:44             2.192 FileBasedAnalyzer.cs
+02/06/2026  11:42             4.859 FileCrawler.cs
+02/06/2026  11:31               430 hashhelper.cs
+02/06/2026  11:31             1.191 IndexStateStore.cs
+02/06/2026  11:33             2.605 IndexWorker.cs
+01/06/2026  16:19             1.957 MethodCallGraphBuilder.cs
+02/06/2026  11:45             5.301 Program.cs
+02/06/2026  11:08             1.731 QdrantService.cs
+02/06/2026  10:57             3.711 RoslynFileAnalyzer.cs
+02/06/2026  11:43             6.890 RoslynSolutionLoader.cs
+01/06/2026  16:20             1.840 WcfAnalyzer.cs
+01/06/2026  16:20             1.068 WpfAnalyzer.cs
+              18 archivos         41.687 bytes
+               0 dirs  28.228.169.728 bytes libres
