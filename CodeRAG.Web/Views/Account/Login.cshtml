@@ -1,0 +1,44 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = Loc["Login.Title"];
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h4 class="card-title mb-1 fw-bold">
+                    <i class="bi bi-code-square me-2" style="color:#7c83fd"></i>CodeRAG
+                </h4>
+                <p class="text-muted small mb-4">@Loc["Login.Subtitle"]</p>
+
+                <form asp-action="Login" method="post">
+                    <input asp-for="ReturnUrl" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label small fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" type="email"
+                               autocomplete="email" placeholder="you@company.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label small fw-semibold"></label>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">@Loc["Login.Submit"]</button>
+                </form>
+
+                <hr class="my-3" style="border-color:#2d2f3e" />
+                <p class="text-center text-muted small mb-0">
+                    @Loc["Login.NoAccount"]
+                    <a asp-controller="Account" asp-action="Register"
+                       class="text-decoration-none" style="color:#7c83fd">@Loc["Login.Register"]</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

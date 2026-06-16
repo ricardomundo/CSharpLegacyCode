@@ -1,0 +1,92 @@
+@page
+@model CodeRAG.Web.Pages.ChatModel
+@{
+    ViewData["Title"] = "Chat";
+    Layout = "_Layout";
+}
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+
+        <h5 class="mb-3 fw-bold" style="color:#7c83fd">
+            <i class="bi bi-chat-dots me-2"></i>@Model.L["AskQuestion"]
+        </h5>
+
+        <form method="post" id="chatForm">
+            <div class="input-group mb-4">
+                <input asp-for="Question"
+                       class="form-control"
+                       placeholder="@Model.L["Placeholder"]"
+                       autocomplete="off" />
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span id="btnText"><i class="bi bi-send me-1"></i>@Model.L["Ask"]</span>
+                    <span id="btnSpinner" class="d-none">
+                        <span class="spinner-border spinner-border-sm me-1"></span>@Model.L["Thinking"]
+                    </span>
+                </button>
+            </div>
+        </form>
+
+        @if (Model.Response != null)
+        {
+            <!-- Answer -->
+            <div class="chat-bubble-assistant p-4 mb-4">
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-robot me-2" style="color:#7c83fd;font-size:1.2rem"></i>
+                    <span class="fw-semibold" style="color:#7c83fd">@Model.L["Answer"]</span>
+                </div>
+                <div style="white-space:pre-wrap;line-height:1.7">@Model.Response.Answer</div>
+            </div>
+
+            <!-- Sources -->
+            @if (Model.Response.Sources.Any())
+            {
+                <h6 class="text-muted mb-3">
+                    <i class="bi bi-file-code me-1"></i>@Model.L["Sources"] (@Model.Response.Sources.Count)
+                </h6>
+
+                <div class="accordion" id="sourcesAccordion">
+                    @for (int i = 0; i < Model.Response.Sources.Count; i++)
+                    {
+                        var s = Model.Response.Sources[i];
+                        var collapseId = $"source-{i}";
+                        <div class="source-card mb-2">
+                            <div class="d-flex align-items-center px-3 py-2"
+                                 data-bs-toggle="collapse"
+                                 data-bs-target="#@collapseId"
+                                 style="cursor:pointer">
+                                <span class="badge score-badge me-2">@s.Score.ToString("F3")</span>
+                                <span class="text-truncate small fw-semibold">
+                                    @s.Namespace.@s.ClassName<span style="color:#7c83fd">.@s.MethodName</span>
+                                </span>
+                                @if (!string.IsNullOrEmpty(s.Project))
+                                {
+                                    <span class="badge bg-secondary ms-auto">@s.Project</span>
+                                }
+                            </div>
+                            <div class="collapse" id="@collapseId">
+                                <div class="px-3 pb-3">
+                                    <div class="text-muted small mb-2" style="word-break:break-all">
+                                        <i class="bi bi-folder2 me-1"></i>@s.File
+                                    </div>
+                                    <pre><code>@s.Code</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.getElementById('chatForm').addEventListener('submit', function () {
+        document.getElementById('btnText').classList.add('d-none');
+        document.getElementById('btnSpinner').classList.remove('d-none');
+        document.getElementById('submitBtn').disabled = true;
+    });
+</script>
+}

@@ -1,0 +1,249 @@
+@model ChatViewModel
+@using CodeRAG.Web.Configuration
+@{
+    ViewData["Title"] = Loc["Nav.Chat"];
+    var collections = (IReadOnlyList<CollectionEntry>)ViewBag.Collections;
+    var multiCollection = collections.Count > 1;
+}
+
+<div class="row g-4">
+
+    @* ── Query form ─────────────────────────────────────────────────────── *@
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <form asp-action="Index" method="post" id="chatForm">
+                    <input asp-for="SelectedCollection" type="hidden" id="selectedCollection" />
+
+                    @* ── Collection selector (solo si hay más de una) ──────── *@
+                    @if (multiCollection)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-muted">
+                                <i class="bi bi-database me-1" style="color:#7c83fd"></i>@Loc["Chat.CollectionLabel"]
+                            </label>
+                            <div class="d-flex flex-wrap gap-2" id="collectionBtns">
+                                @foreach (var col in collections)
+                                {
+                                    var isActive = col.Name == Model.SelectedCollection
+                                               || (Model.SelectedCollection == null
+                                                   && col == collections[0]);
+                                    <button type="button"
+                                            class="btn btn-sm collection-btn @(isActive ? "btn-primary" : "btn-outline-secondary")"
+                                            data-collection="@col.Name"
+                                            title="@col.Name">
+                                        @col.Alias
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                        <hr style="border-color:#2d2f3e;margin:.75rem 0" />
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="Question" class="form-label fw-semibold">
+                            <i class="bi bi-search me-1" style="color:#7c83fd"></i>@Loc["Chat.Label"]
+                        </label>
+                        <textarea asp-for="Question" class="form-control font-monospace"
+                                  rows="3"
+                                  placeholder="@Loc["Chat.Placeholder"]"
+                                  required></textarea>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <span class="spinner-border spinner-border-sm d-none me-1" id="spinner"
+                                  role="status" aria-hidden="true"></span>
+                            <i class="bi bi-send me-1" id="sendIcon"></i>@Loc["Chat.Submit"]
+                        </button>
+                        @if (multiCollection && Model.SelectedCollection is not null)
+                        {
+                            var activeAlias = collections
+                                .FirstOrDefault(c => c.Name == Model.SelectedCollection)?.Alias
+                                ?? Model.SelectedCollection;
+                            <small class="text-muted">
+                                <i class="bi bi-database me-1"></i>@activeAlias
+                            </small>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        @if (Model.ErrorMessage is not null)
+        {
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle me-2"></i>@Model.ErrorMessage
+            </div>
+        }
+
+        @if (Model.Response is not null)
+        {
+            @* Answer card *@
+            <div class="card mb-4" style="border-left: 3px solid #7c83fd;">
+                <div class="card-header d-flex align-items-center gap-2">
+                    <i class="bi bi-robot" style="color:#7c83fd"></i>
+                    <span class="fw-semibold">@Loc["Chat.Answer"]</span>
+                    <small class="text-muted ms-auto">
+                        @string.Format(Loc["Chat.Via"], Model.Response.Sources.Count)
+                    </small>
+                </div>
+                <div class="card-body">
+                    <pre class="mb-0" style="white-space:pre-wrap;background:transparent;border:none;padding:0;color:#e0e0e0">@Model.Response.Answer</pre>
+                </div>
+            </div>
+
+            @* Sources *@
+            @if (Model.Response.Sources.Any())
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <button class="btn btn-sm btn-link p-0 text-decoration-none fw-semibold"
+                                style="color:#7c83fd"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#sources">
+                            <i class="bi bi-code-slash me-1"></i>
+                            @string.Format(Loc["Chat.Sources"], Model.Response.Sources.Count)
+                        </button>
+                    </div>
+                    <div class="collapse show" id="sources">
+                        @foreach (var (src, i) in Model.Response.Sources.Select((s, i) => (s, i)))
+                        {
+                            <div class="p-3 @(i < Model.Response.Sources.Count - 1 ? "border-bottom" : "")"
+                                 style="border-color:#2d2f3e !important">
+                                <div class="d-flex align-items-start justify-content-between mb-1 gap-2">
+                                    <code class="small" style="color:#7c83fd">
+                                        @($"{src.ClassName}.{src.MethodName}")
+                                    </code>
+                                    <span class="badge score-badge flex-shrink-0">
+                                        @src.Score.ToString("P0") match
+                                    </span>
+                                </div>
+                                <div class="text-muted small mb-2">
+                                    <i class="bi bi-file-code me-1"></i>@src.File
+                                </div>
+                                <pre class="mb-0 small" style="max-height:180px;overflow-y:auto">@src.Code</pre>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    @* ── Sidebar ─────────────────────────────────────────────────────────── *@
+    <div class="col-lg-4">
+
+        @* ── Colecciones disponibles (sidebar cuando hay más de una) ──── *@
+        @if (multiCollection)
+        {
+            <div class="card mb-3">
+                <div class="card-header">
+                    <small class="fw-semibold text-muted">
+                        <i class="bi bi-database me-1"></i>@Loc["Chat.CollectionLabel"]
+                    </small>
+                </div>
+                <div class="card-body p-0">
+                    @foreach (var col in collections)
+                    {
+                        var isActive = col.Name == Model.SelectedCollection
+                                   || (Model.SelectedCollection == null && col == collections[0]);
+                        <div class="px-3 py-2 d-flex align-items-center gap-2
+                                    @(isActive ? "border-start border-3" : "")"
+                             style="@(isActive ? "border-color:#7c83fd !important" : "")">
+                            <i class="bi bi-@(isActive ? "database-fill" : "database") small"
+                               style="color:@(isActive ? "#7c83fd" : "#8892a4")"></i>
+                            <div>
+                                <div class="small @(isActive ? "fw-semibold" : "text-muted")">
+                                    @col.Alias
+                                </div>
+                                <div class="small text-muted" style="font-size:.7rem;font-family:monospace">
+                                    @col.Name
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="card">
+            <div class="card-header">
+                <small class="fw-semibold text-muted">
+                    <i class="bi bi-lightbulb me-1"></i>@Loc["Chat.Tips.Title"]
+                </small>
+            </div>
+            <div class="card-body small text-muted">
+                <ul class="ps-3 mb-0">
+                    <li class="mb-1">@Loc["Chat.Tips.1"]</li>
+                    <li class="mb-1">@Loc["Chat.Tips.2"]</li>
+                    <li class="mb-1">@Loc["Chat.Tips.3"]</li>
+                    <li class="mb-1">@Loc["Chat.Tips.4"]</li>
+                    <li>@Loc["Chat.Tips.5"]</li>
+                </ul>
+            </div>
+        </div>
+
+        @if (Model.Response?.Sources.Any() == true)
+        {
+            <div class="card mt-3">
+                <div class="card-header">
+                    <small class="fw-semibold text-muted">
+                        <i class="bi bi-bar-chart me-1"></i>@Loc["Chat.Quality"]
+                    </small>
+                </div>
+                <div class="card-body">
+                    @foreach (var src in Model.Response.Sources.Take(5))
+                    {
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <code class="small text-truncate" style="max-width:160px;color:#7c83fd">
+                                    @($"{src.ClassName}.{src.MethodName}")
+                                </code>
+                                <span class="text-muted">@src.Score.ToString("P0")</span>
+                            </div>
+                            <div class="progress" style="height:4px;background:#2d2f3e">
+                                <div class="progress-bar"
+                                     style="width:@((src.Score * 100).ToString("F0"))%;background:#7c83fd">
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    // ── Spinner on submit ────────────────────────────────────────────────
+    document.getElementById('chatForm').addEventListener('submit', function () {
+        document.getElementById('spinner').classList.remove('d-none');
+        document.getElementById('sendIcon').classList.add('d-none');
+        document.getElementById('submitBtn').disabled = true;
+    });
+
+    // ── Collection selector ──────────────────────────────────────────────
+    var btns  = document.querySelectorAll('.collection-btn');
+    var input = document.getElementById('selectedCollection');
+
+    btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            // Actualizar hidden input
+            input.value = btn.dataset.collection;
+
+            // Toggle estilos
+            btns.forEach(function (b) {
+                b.classList.remove('btn-primary');
+                b.classList.add('btn-outline-secondary');
+            });
+            btn.classList.remove('btn-outline-secondary');
+            btn.classList.add('btn-primary');
+        });
+    });
+})();
+</script>
+}

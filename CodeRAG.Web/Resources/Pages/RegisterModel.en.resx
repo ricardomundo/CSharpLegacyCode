@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="Register"><value>Sign In / Register</value></data>
+  <data name="Email"><value>Email address</value></data>
+  <data name="SendCode"><value>Send verification code</value></data>
+  <data name="EmailError"><value>Could not send email</value></data>
+</root>

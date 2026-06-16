@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeRAG — @ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <style>
+        body            { background: #0f1117; color: #e0e0e0; }
+        .navbar         { background: #1a1d27 !important; border-bottom: 1px solid #2d2f3e; }
+        .navbar-brand   { font-weight: 700; color: #7c83fd !important; letter-spacing: 1px; }
+        .card           { background: #1a1d27; border: 1px solid #2d2f3e; }
+        .card-header    { background: #12151f; border-bottom: 1px solid #2d2f3e; }
+        .accordion-item { background: #1a1d27; border-color: #2d2f3e; }
+        .accordion-button { background: #1a1d27; color: #e0e0e0; }
+        .accordion-button:not(.collapsed) { background: #12151f; color: #7c83fd; box-shadow: none; }
+        .accordion-button::after { filter: invert(1); }
+        .accordion-body { background: #1a1d27; }
+        .form-control, .form-select, textarea.form-control {
+            background: #0f1117; border-color: #2d2f3e; color: #e0e0e0;
+        }
+        .form-control:focus, .form-select:focus, textarea.form-control:focus {
+            background: #0f1117; color: #e0e0e0;
+            border-color: #7c83fd; box-shadow: 0 0 0 0.2rem rgba(124,131,253,.25);
+        }
+        .form-check-input { background-color: #0f1117; border-color: #2d2f3e; }
+        .form-check-input:checked { background-color: #7c83fd; border-color: #7c83fd; }
+        .btn-primary    { background: #7c83fd; border-color: #7c83fd; }
+        .btn-primary:hover { background: #6470fc; border-color: #6470fc; }
+        .btn-outline-secondary { color: #adb5bd; border-color: #2d2f3e; }
+        .btn-outline-secondary:hover { background: #2d2f3e; color: #e0e0e0; }
+        .alert-danger   { background: #2a1020; border-color: #6b2030; color: #f5a0b0; }
+        .alert-info     { background: #0d1f2d; border-color: #1a4060; color: #7dc9f0; }
+        .alert-success  { background: #0d2a16; border-color: #1a5c30; color: #6de898; }
+        pre             { background: #0a0c14; border: 1px solid #2d2f3e; border-radius: 6px;
+                          padding: 1rem; overflow-x: auto; font-size: .82rem; color: #c9d1d9; }
+        .text-muted     { color: #8892a4 !important; }
+        .border-bottom  { border-color: #2d2f3e !important; }
+        .bg-light       { background: #12151f !important; }
+        /* OTP input */
+        .otp-input      { font-size: 2rem; letter-spacing: .75rem; text-align: center;
+                          font-weight: 700; font-family: monospace; }
+        /* Code score badge */
+        .score-badge    { background: rgba(124,131,253,.15); color: #7c83fd;
+                          border: 1px solid rgba(124,131,253,.3); font-size:.75rem; }
+        /* Language switcher */
+        .lang-btn       { font-size: .7rem; font-weight: 700; padding: .15rem .45rem;
+                          letter-spacing: .03em; }
+    </style>
+</head>
+<body>
+
+@{
+    var uiLang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+
+<nav class="navbar navbar-dark px-4 py-2">
+    <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+        <i class="bi bi-code-square me-2"></i>CodeRAG
+    </a>
+
+    <div class="d-flex align-items-center gap-3">
+
+        @* ── Language switcher ─────────────────────────────────────────── *@
+        <form asp-controller="Culture" asp-action="SetLanguage" method="post" class="m-0">
+            <input type="hidden" name="returnUrl"
+                   value="@(Context.Request.Path + Context.Request.QueryString)" />
+            <div class="btn-group btn-group-sm">
+                <button type="submit" name="culture" value="es"
+                        class="btn lang-btn @(uiLang == "es" ? "btn-primary" : "btn-outline-secondary")">
+                    ES
+                </button>
+                <button type="submit" name="culture" value="en"
+                        class="btn lang-btn @(uiLang == "en" ? "btn-primary" : "btn-outline-secondary")">
+                    EN
+                </button>
+            </div>
+        </form>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="text-decoration-none text-muted small" asp-controller="Chat" asp-action="Index">
+                <i class="bi bi-chat-dots me-1"></i>@Loc["Nav.Chat"]
+            </a>
+            <a class="text-decoration-none text-muted small" asp-controller="Faq" asp-action="Index">
+                <i class="bi bi-question-circle me-1"></i>@Loc["Nav.Faq"]
+            </a>
+            <span class="text-muted small">
+                <i class="bi bi-person-circle me-1"></i>@User.Identity.Name
+            </span>
+            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                <button type="submit" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-box-arrow-right me-1"></i>@Loc["Nav.SignOut"]
+                </button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login"
+               class="btn btn-outline-secondary btn-sm">@Loc["Nav.SignIn"]</a>
+            <a asp-controller="Account" asp-action="Register"
+               class="btn btn-primary btn-sm">@Loc["Nav.Register"]</a>
+        }
+    </div>
+</nav>
+
+<main class="container py-4">
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            <i class="bi bi-check-circle me-2"></i>@success
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Info"] is string info)
+    {
+        <div class="alert alert-info alert-dismissible fade show mb-4" role="alert">
+            <i class="bi bi-info-circle me-2"></i>@info
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @RenderBody()
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

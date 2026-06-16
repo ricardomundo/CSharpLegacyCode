@@ -1,0 +1,51 @@
+@model VerifyViewModel
+@{
+    ViewData["Title"] = Loc["Verify.Title"];
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow">
+            <div class="card-body p-4 text-center">
+                <i class="bi bi-envelope-open fs-1 mb-3" style="color:#7c83fd"></i>
+                <h4 class="fw-bold mb-1">@Loc["Verify.Title"]</h4>
+                <p class="text-muted small mb-4">
+                    @Loc["Verify.Subtitle"]<br />
+                    <strong class="text-light">@Model.Email</strong>
+                </p>
+
+                <form asp-action="Verify" method="post">
+                    <input asp-for="Email" type="hidden" />
+                    <div asp-validation-summary="ModelOnly"
+                         class="alert alert-danger small py-2 mb-3 text-start"></div>
+
+                    <div class="mb-4">
+                        <input asp-for="Code"
+                               class="form-control otp-input"
+                               maxlength="6"
+                               placeholder="——————"
+                               autocomplete="one-time-code"
+                               inputmode="numeric"
+                               pattern="[0-9]{6}" />
+                        <span asp-validation-for="Code" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                        <i class="bi bi-shield-check me-1"></i>@Loc["Verify.Submit"]
+                    </button>
+                </form>
+
+                <form asp-action="ResendCode" method="post">
+                    <input name="email" value="@Model.Email" type="hidden" />
+                    <button type="submit" class="btn btn-link btn-sm text-muted p-0">
+                        <i class="bi bi-arrow-clockwise me-1"></i>@Loc["Verify.Resend"]
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <p class="text-center text-muted small mt-3">
+            @string.Format(Loc["Verify.Expiry"], ViewBag.ExpireMinutes)
+        </p>
+    </div>
+</div>

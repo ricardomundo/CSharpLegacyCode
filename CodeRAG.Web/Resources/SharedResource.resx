@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Navegación -->
+  <data name="Nav.Chat"     xml:space="preserve"><value>Chat</value></data>
+  <data name="Nav.Faq"      xml:space="preserve"><value>FAQ</value></data>
+  <data name="Nav.SignOut"  xml:space="preserve"><value>Cerrar sesión</value></data>
+  <data name="Nav.SignIn"   xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="Nav.Register" xml:space="preserve"><value>Registrarse</value></data>
+
+  <!-- Registro -->
+  <data name="Register.Title"       xml:space="preserve"><value>Crear cuenta</value></data>
+  <data name="Register.Subtitle"    xml:space="preserve"><value>Te enviaremos un código de 6 dígitos para confirmar tu dirección de email.</value></data>
+  <data name="Register.Submit"      xml:space="preserve"><value>Enviar código de verificación</value></data>
+  <data name="Register.HaveAccount" xml:space="preserve"><value>¿Ya tienes cuenta?</value></data>
+  <data name="Register.SignIn"      xml:space="preserve"><value>Inicia sesión</value></data>
+
+  <!-- Login -->
+  <data name="Login.Title"     xml:space="preserve"><value>Bienvenido a CodeRAG</value></data>
+  <data name="Login.Subtitle"  xml:space="preserve"><value>Inicia sesión para consultar el codebase.</value></data>
+  <data name="Login.Submit"    xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="Login.NoAccount" xml:space="preserve"><value>¿No tienes cuenta?</value></data>
+  <data name="Login.Register"  xml:space="preserve"><value>Regístrate</value></data>
+
+  <!-- Verificación OTP -->
+  <data name="Verify.Title"    xml:space="preserve"><value>Revisa tu bandeja</value></data>
+  <data name="Verify.Subtitle" xml:space="preserve"><value>Enviamos un código de 6 dígitos a</value></data>
+  <data name="Verify.Submit"   xml:space="preserve"><value>Verificar</value></data>
+  <data name="Verify.Resend"   xml:space="preserve"><value>Reenviar código</value></data>
+  <data name="Verify.Expiry"   xml:space="preserve"><value>El código expira en {0} minutos. Revisa la carpeta de spam si no lo ves.</value></data>
+
+  <!-- Chat -->
+  <data name="Chat.CollectionLabel" xml:space="preserve"><value>Fuente de código</value></data>
+  <data name="Chat.Label"       xml:space="preserve"><value>Pregunta al codebase</value></data>
+  <data name="Chat.Placeholder" xml:space="preserve"><value>Ej: ¿Cómo funciona el despacho de unidades? ¿Qué hace AddUnit?</value></data>
+  <data name="Chat.Submit"      xml:space="preserve"><value>Preguntar</value></data>
+  <data name="Chat.Answer"      xml:space="preserve"><value>Respuesta</value></data>
+  <data name="Chat.Sources"     xml:space="preserve"><value>Fuentes de código ({0} fragmentos)</value></data>
+  <data name="Chat.Via"         xml:space="preserve"><value>via Ollama · {0} fuentes</value></data>
+  <data name="Chat.Tips.Title"  xml:space="preserve"><value>Consejos</value></data>
+  <data name="Chat.Tips.1"      xml:space="preserve"><value>Pregunta por clases o métodos específicos</value></data>
+  <data name="Chat.Tips.2"      xml:space="preserve"><value>Pregunta cómo está implementada una función</value></data>
+  <data name="Chat.Tips.3"      xml:space="preserve"><value>Pregunta el flujo de datos entre componentes</value></data>
+  <data name="Chat.Tips.4"      xml:space="preserve"><value>Pregunta qué llama a un método determinado</value></data>
+  <data name="Chat.Tips.5"      xml:space="preserve"><value>Pregunta sobre patrones de manejo de errores</value></data>
+  <data name="Chat.Quality"     xml:space="preserve"><value>Calidad de fuentes</value></data>
+
+  <!-- FAQ -->
+  <data name="Faq.Title"          xml:space="preserve"><value>Preguntas Frecuentes</value></data>
+  <data name="Faq.NewItem"        xml:space="preserve"><value>+ Nueva entrada</value></data>
+  <data name="Faq.Empty"          xml:space="preserve"><value>Aún no hay entradas FAQ.</value></data>
+  <data name="Faq.EmptyLink"      xml:space="preserve"><value>Sé el primero en agregar una.</value></data>
+  <data name="Faq.Draft"          xml:space="preserve"><value>Borrador</value></data>
+  <data name="Faq.Edit"           xml:space="preserve"><value>Editar</value></data>
+  <data name="Faq.Delete"         xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Faq.DeleteConfirm"  xml:space="preserve"><value>¿Eliminar esta entrada FAQ?</value></data>
+  <data name="Faq.By"             xml:space="preserve"><value>por</value></data>
+  <data name="Faq.UpdatedLabel"   xml:space="preserve"><value>actualizado</value></data>
+  <data name="Faq.NewItemTitle"   xml:space="preserve"><value>Nueva entrada FAQ</value></data>
+  <data name="Faq.Question"       xml:space="preserve"><value>Pregunta</value></data>
+  <data name="Faq.Answer"         xml:space="preserve"><value>Respuesta</value></data>
+  <data name="Faq.Category"       xml:space="preserve"><value>Categoría</value></data>
+  <data name="Faq.CategoryHelp"   xml:space="preserve"><value>Agrupa preguntas relacionadas.</value></data>
+  <data name="Faq.Publish"        xml:space="preserve"><value>Publicar inmediatamente</value></data>
+  <data name="Faq.PublishHelp"    xml:space="preserve"><value>Las entradas sin publicar solo son visibles para usuarios autenticados.</value></data>
+  <data name="Faq.Save"           xml:space="preserve"><value>Guardar</value></data>
+  <data name="Faq.Cancel"         xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Faq.Update"         xml:space="preserve"><value>Actualizar</value></data>
+  <data name="Faq.EditTitle"      xml:space="preserve"><value>Editar entrada FAQ</value></data>
+  <data name="Faq.Crumb.New"      xml:space="preserve"><value>Nueva entrada</value></data>
+  <data name="Faq.Crumb.Edit"     xml:space="preserve"><value>Editar</value></data>
+
+  <!-- Mensajes del sistema (TempData) -->
+  <data name="Msg.VerifyFirst" xml:space="preserve"><value>Por favor verifica tu email primero. Se envió un nuevo código.</value></data>
+  <data name="Msg.CodeResent"  xml:space="preserve"><value>Se envió un nuevo código a tu email.</value></data>
+  <data name="Msg.FaqCreated"  xml:space="preserve"><value>Entrada FAQ creada.</value></data>
+  <data name="Msg.FaqUpdated"  xml:space="preserve"><value>Entrada FAQ actualizada.</value></data>
+  <data name="Msg.FaqDeleted"  xml:space="preserve"><value>Entrada FAQ eliminada.</value></data>
+</root>

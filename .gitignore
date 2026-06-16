@@ -1,0 +1,149 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+
+# Visual Studio cache/options
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+*.sln.iml
+
+# MonoDevelop
+*.userprefs
+
+# Build logs
+*.log
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+!packages/repositories.config
+
+# NuGet v3
+project.assets.json
+project.nuget.cache
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+
+# Coverage tools
+coverage/
+coverage.xml
+coverage.json
+
+# Publish output
+publish/
+wwwroot/dist/
+
+# Azure
+PublishProfiles/
+*.azurePubxml
+
+# IIS Express
+.vs/config/
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# BenchmarkDotNet
+BenchmarkDotNet.Artifacts/
+
+# SQL Server
+*.mdf
+*.ldf
+
+# LocalDB
+App_Data/*.mdf
+App_Data/*.ldf
+
+# Entity Framework
+*.edmx.diagram
+
+# User-specific files
+*.rsuser
+*.user
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Visual Studio Code
+.vscode/
+
+# JetBrains Rider
+.idea/
+
+# Node (if using React/Angular/Vue frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Generated files
+Generated/
+ScaffoldingReadMe.txt
+
+# Secrets
+secrets.json
+appsettings.Development.json
+
+# Dotnet tools
+.dotnet/
+
+# Paket
+.paket/
+paket-files/
+
+# Cake
+tools/**
+!tools/packages.config
+
+# Local history
+.localhistory/
+
+# SonarQube
+.sonarqube/
+
+# Temporary ASP.NET files
+Temporary ASP.NET Files/
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+
+# Backup files
+*.bak
+*.backup
+
+# C# interactive
+*.csx~

@@ -1,0 +1,16 @@
+[
+  {
+    "Email": "rmundome@gmail.com",
+    "PasswordHash": "W8vJsAP0nwyARUXECayVIA==:pMEBUXneWLfdEQ/AXzTKkmo6x\u002BlvDGugZ03npsMAMOs=",
+    "IsVerified": true,
+    "RegisteredAt": "2026-06-15T18:24:59.1536342Z",
+    "VerifiedAt": "2026-06-15T18:25:30.0823208Z"
+  },
+  {
+    "Email": "ricmundoade@gmail.com",
+    "PasswordHash": "ODcBTWPBmzN4KwE3k47IVw==:U5lruKLdUnuCQxrO5tUlEQS9RGmRIlavyAQpGoBXX\u002Bk=",
+    "IsVerified": false,
+    "RegisteredAt": "2026-06-15T18:21:32.5919798Z",
+    "VerifiedAt": null
+  }
+]

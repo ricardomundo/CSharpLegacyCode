@@ -1,0 +1,66 @@
+@model FaqCreateViewModel
+@{
+    ViewData["Title"] = Loc["Faq.NewItemTitle"];
+}
+
+<div class="row">
+    <div class="col-lg-7">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-action="Index" style="color:#7c83fd">@Loc["Faq.Title"]</a>
+                </li>
+                <li class="breadcrumb-item active text-muted">@Loc["Faq.Crumb.New"]</li>
+            </ol>
+        </nav>
+
+        <div class="card">
+            <div class="card-header fw-semibold">
+                <i class="bi bi-plus-circle me-2" style="color:#7c83fd"></i>@Loc["Faq.NewItemTitle"]
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Question" class="form-label small fw-semibold">@Loc["Faq.Question"]</label>
+                        <textarea asp-for="Question" class="form-control" rows="2"
+                                  placeholder="What does...? How does...?"></textarea>
+                        <span asp-validation-for="Question" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Answer" class="form-label small fw-semibold">@Loc["Faq.Answer"]</label>
+                        <textarea asp-for="Answer" class="form-control font-monospace" rows="8"
+                                  placeholder="Explain the answer here. You can use plain text or Markdown."></textarea>
+                        <span asp-validation-for="Answer" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-sm-6">
+                            <label asp-for="Category" class="form-label small fw-semibold">@Loc["Faq.Category"]</label>
+                            <input asp-for="Category" class="form-control" placeholder="General" />
+                            <div class="form-text text-muted small">@Loc["Faq.CategoryHelp"]</div>
+                        </div>
+                        <div class="col-sm-6 d-flex align-items-end">
+                            <div class="form-check mb-2">
+                                <input asp-for="IsPublished" class="form-check-input" type="checkbox" />
+                                <label asp-for="IsPublished" class="form-check-label small">
+                                    @Loc["Faq.Publish"]
+                                </label>
+                                <div class="form-text text-muted small">@Loc["Faq.PublishHelp"]</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i>@Loc["Faq.Save"]
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">@Loc["Faq.Cancel"]</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

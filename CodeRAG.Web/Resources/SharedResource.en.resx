@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Navigation -->
+  <data name="Nav.Chat"     xml:space="preserve"><value>Chat</value></data>
+  <data name="Nav.Faq"      xml:space="preserve"><value>FAQ</value></data>
+  <data name="Nav.SignOut"  xml:space="preserve"><value>Sign out</value></data>
+  <data name="Nav.SignIn"   xml:space="preserve"><value>Sign in</value></data>
+  <data name="Nav.Register" xml:space="preserve"><value>Register</value></data>
+
+  <!-- Register -->
+  <data name="Register.Title"       xml:space="preserve"><value>Create account</value></data>
+  <data name="Register.Subtitle"    xml:space="preserve"><value>We'll send a 6-digit code to your email to confirm your address.</value></data>
+  <data name="Register.Submit"      xml:space="preserve"><value>Send verification code</value></data>
+  <data name="Register.HaveAccount" xml:space="preserve"><value>Already have an account?</value></data>
+  <data name="Register.SignIn"      xml:space="preserve"><value>Sign in</value></data>
+
+  <!-- Login -->
+  <data name="Login.Title"     xml:space="preserve"><value>Welcome to CodeRAG</value></data>
+  <data name="Login.Subtitle"  xml:space="preserve"><value>Sign in to query the codebase.</value></data>
+  <data name="Login.Submit"    xml:space="preserve"><value>Sign in</value></data>
+  <data name="Login.NoAccount" xml:space="preserve"><value>No account?</value></data>
+  <data name="Login.Register"  xml:space="preserve"><value>Register</value></data>
+
+  <!-- Verify OTP -->
+  <data name="Verify.Title"    xml:space="preserve"><value>Check your inbox</value></data>
+  <data name="Verify.Subtitle" xml:space="preserve"><value>We sent a 6-digit code to</value></data>
+  <data name="Verify.Submit"   xml:space="preserve"><value>Verify</value></data>
+  <data name="Verify.Resend"   xml:space="preserve"><value>Resend code</value></data>
+  <data name="Verify.Expiry"   xml:space="preserve"><value>The code expires in {0} minutes. Check your spam folder if you don't see it.</value></data>
+
+  <!-- Chat -->
+  <data name="Chat.CollectionLabel" xml:space="preserve"><value>Code source</value></data>
+  <data name="Chat.Label"       xml:space="preserve"><value>Ask about the codebase</value></data>
+  <data name="Chat.Placeholder" xml:space="preserve"><value>e.g. How does unit dispatching work? What does AddUnit do?</value></data>
+  <data name="Chat.Submit"      xml:space="preserve"><value>Ask</value></data>
+  <data name="Chat.Answer"      xml:space="preserve"><value>Answer</value></data>
+  <data name="Chat.Sources"     xml:space="preserve"><value>Code sources ({0} chunks)</value></data>
+  <data name="Chat.Via"         xml:space="preserve"><value>via Ollama · {0} sources</value></data>
+  <data name="Chat.Tips.Title"  xml:space="preserve"><value>Tips</value></data>
+  <data name="Chat.Tips.1"      xml:space="preserve"><value>Ask about specific classes or methods</value></data>
+  <data name="Chat.Tips.2"      xml:space="preserve"><value>Ask how a feature is implemented</value></data>
+  <data name="Chat.Tips.3"      xml:space="preserve"><value>Ask about data flow between components</value></data>
+  <data name="Chat.Tips.4"      xml:space="preserve"><value>Ask what calls a given method</value></data>
+  <data name="Chat.Tips.5"      xml:space="preserve"><value>Ask about error handling patterns</value></data>
+  <data name="Chat.Quality"     xml:space="preserve"><value>Source quality</value></data>
+
+  <!-- FAQ -->
+  <data name="Faq.Title"          xml:space="preserve"><value>Frequently Asked Questions</value></data>
+  <data name="Faq.NewItem"        xml:space="preserve"><value>+ New item</value></data>
+  <data name="Faq.Empty"          xml:space="preserve"><value>No FAQ items yet.</value></data>
+  <data name="Faq.EmptyLink"      xml:space="preserve"><value>Be the first to add one.</value></data>
+  <data name="Faq.Draft"          xml:space="preserve"><value>Draft</value></data>
+  <data name="Faq.Edit"           xml:space="preserve"><value>Edit</value></data>
+  <data name="Faq.Delete"         xml:space="preserve"><value>Delete</value></data>
+  <data name="Faq.DeleteConfirm"  xml:space="preserve"><value>Delete this FAQ item?</value></data>
+  <data name="Faq.By"             xml:space="preserve"><value>by</value></data>
+  <data name="Faq.UpdatedLabel"   xml:space="preserve"><value>updated</value></data>
+  <data name="Faq.NewItemTitle"   xml:space="preserve"><value>New FAQ item</value></data>
+  <data name="Faq.Question"       xml:space="preserve"><value>Question</value></data>
+  <data name="Faq.Answer"         xml:space="preserve"><value>Answer</value></data>
+  <data name="Faq.Category"       xml:space="preserve"><value>Category</value></data>
+  <data name="Faq.CategoryHelp"   xml:space="preserve"><value>Groups related questions together.</value></data>
+  <data name="Faq.Publish"        xml:space="preserve"><value>Publish immediately</value></data>
+  <data name="Faq.PublishHelp"    xml:space="preserve"><value>Unpublished items are only visible to signed-in users.</value></data>
+  <data name="Faq.Save"           xml:space="preserve"><value>Save</value></data>
+  <data name="Faq.Cancel"         xml:space="preserve"><value>Cancel</value></data>
+  <data name="Faq.Update"         xml:space="preserve"><value>Update</value></data>
+  <data name="Faq.EditTitle"      xml:space="preserve"><value>Edit FAQ item</value></data>
+  <data name="Faq.Crumb.New"      xml:space="preserve"><value>New item</value></data>
+  <data name="Faq.Crumb.Edit"     xml:space="preserve"><value>Edit</value></data>
+
+  <!-- System messages (TempData) -->
+  <data name="Msg.VerifyFirst" xml:space="preserve"><value>Please verify your email first. A new code has been sent.</value></data>
+  <data name="Msg.CodeResent"  xml:space="preserve"><value>A new code has been sent to your email.</value></data>
+  <data name="Msg.FaqCreated"  xml:space="preserve"><value>FAQ item created.</value></data>
+  <data name="Msg.FaqUpdated"  xml:space="preserve"><value>FAQ item updated.</value></data>
+  <data name="Msg.FaqDeleted"  xml:space="preserve"><value>FAQ item deleted.</value></data>
+</root>
